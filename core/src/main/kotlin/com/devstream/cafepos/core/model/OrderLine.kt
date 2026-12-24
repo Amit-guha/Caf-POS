@@ -1,6 +1,5 @@
 package com.devstream.cafepos.core.model
 
-/** What the cashier picked for one item. [options] maps option id to quantity. */
 data class Selection(
     val sizeId: String? = null,
     val options: Map<String, Int> = emptyMap(),
@@ -14,4 +13,8 @@ data class OrderLine(
     val productId: String,
     val selection: Selection,
     val quantity: Int,
-)
+) {
+    init {
+        require(quantity > 0) { "Line quantity must be positive" }
+    }
+}
