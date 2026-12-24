@@ -14,4 +14,8 @@ data class OrderLine(
     val productId: String,
     val selection: Selection,
     val quantity: Int,
-)
+) {
+    init {
+        require(quantity > 0) { "Line quantity must be positive" }
+    }
+}

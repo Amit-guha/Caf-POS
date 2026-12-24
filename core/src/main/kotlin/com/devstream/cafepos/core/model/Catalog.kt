@@ -8,7 +8,8 @@ data class Catalog(
     val products: List<Product>,
     val groups: List<ModifierGroup>,
     val rules: List<OptionRule>,
-    // TODO Part B: describe the promotions (P1, P2, T1, C1) and VAT as catalog data.
+    val promotions: List<Promotion>,
+    val vatPercent: Int,
 )
 
 data class Product(

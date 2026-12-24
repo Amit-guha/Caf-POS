@@ -8,7 +8,10 @@ import com.devstream.cafepos.core.model.ModifierGroup
 import com.devstream.cafepos.core.model.ModifierOption
 import com.devstream.cafepos.core.model.OptionRule
 import com.devstream.cafepos.core.model.Product
+import com.devstream.cafepos.core.model.Promotion
 import com.devstream.cafepos.core.model.Size
+import java.time.Instant
+import java.time.LocalTime
 
 private fun sizes(largeExtraPoisha: Long) =
     listOf(Size("regular", "Regular", 0), Size("large", "Large", largeExtraPoisha))
@@ -54,4 +57,17 @@ val testCatalog = Catalog(
         OptionRule.Requires("R1", "hazelnut", anyOf = setOf("oat", "almond")),
         OptionRule.Excludes("R2", "almond", noneOf = setOf("caramel")),
     ),
+    promotions = listOf(
+        Promotion.CheapestFree("P1", BAKERY, groupSize = 3),
+        Promotion.HappyHour("P2", BEVERAGE, percent = 10, from = LocalTime.of(15, 0), until = LocalTime.of(17, 0)),
+        Promotion.SpendAndSave("T1", minSubtotalPoisha = 1_000_00, amountOffPoisha = 80_00),
+        Promotion.Coupon(
+            id = "C1",
+            code = "DEVS10",
+            percent = 10,
+            capPoisha = 120_00,
+            expiresAt = Instant.parse("2026-12-01T00:00:00+06:00"),
+        ),
+    ),
+    vatPercent = 5,
 )
