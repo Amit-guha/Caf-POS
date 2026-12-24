@@ -16,7 +16,6 @@ import java.time.LocalTime
 private fun sizes(largeExtraPoisha: Long) =
     listOf(Size("regular", "Regular", 0), Size("large", "Large", largeExtraPoisha))
 
-/** Appendix A of the brief. */
 val testCatalog = Catalog(
     version = 1,
     products = listOf(

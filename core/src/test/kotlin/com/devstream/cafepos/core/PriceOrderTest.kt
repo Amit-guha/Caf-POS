@@ -22,10 +22,8 @@ class PriceOrderTest {
     private val y = line("americano", 1, "regular", "extra-shot" to 2, "caramel" to 1)
     private val z = line("iced-tea", 1, "large", "vanilla" to 1)
 
-    /** The order used by TC-06 to TC-08. */
     private val sampleOrder = listOf(x(2), line("croissant", 2), line("brownie", 2))
 
-    /** [time] is shop time, for example 2026-11-20T15:30:00. */
     private fun price(
         lines: List<OrderLine>,
         time: String = "2026-11-20T12:00:00",

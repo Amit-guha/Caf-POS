@@ -2,7 +2,6 @@ package com.devstream.cafepos.core.model
 
 enum class Category { BEVERAGE, FOOD, BAKERY }
 
-/** Everything the UI and engine know about products comes from here, never from code. */
 data class Catalog(
     val version: Int,
     val products: List<Product>,
@@ -23,7 +22,6 @@ data class Product(
 
 data class Size(val id: String, val name: String, val extraPoisha: Long)
 
-/** A null limit means the group does not have that limit. */
 data class ModifierGroup(
     val id: String,
     val name: String,

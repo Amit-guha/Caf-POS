@@ -1,6 +1,5 @@
 package com.devstream.cafepos.core.model
 
-/** What the cashier picked for one item. [options] maps option id to quantity. */
 data class Selection(
     val sizeId: String? = null,
     val options: Map<String, Int> = emptyMap(),

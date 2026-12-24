@@ -6,12 +6,10 @@ import com.devstream.cafepos.core.model.OptionRule
 import com.devstream.cafepos.core.model.Product
 import com.devstream.cafepos.core.model.Selection
 
-/** [sourceId] is the id of the group or rule that was broken. */
 data class Violation(val sourceId: String, val message: String)
 
 const val SIZE_RULE_ID = "size"
 
-/** Returns every violation, not just the first. An empty list means the item can be ordered. */
 fun validate(selection: Selection, product: Product, catalog: Catalog): List<Violation> {
     // An option left at quantity 0 counts as not picked.
     val picked = selection.options.filterValues { it > 0 }
@@ -34,7 +32,6 @@ private fun checkSize(sizeId: String?, product: Product): List<Violation> {
     return listOfNotNull(message?.let { Violation(SIZE_RULE_ID, it) })
 }
 
-/** Options may only come from the groups that the product lists. */
 private fun checkOffered(
     picked: Map<String, Int>,
     product: Product,

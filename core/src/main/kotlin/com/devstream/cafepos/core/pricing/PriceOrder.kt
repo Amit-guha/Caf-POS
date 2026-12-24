@@ -9,10 +9,8 @@ import com.devstream.cafepos.core.money.roundToWholeBdt
 import java.time.Instant
 import java.time.ZoneId
 
-/** Happy hour and the business day follow the shop's time zone, not the phone's. */
 val SHOP_ZONE: ZoneId = ZoneId.of("Asia/Dhaka")
 
-/** All amounts are in poisha. Discounts are positive numbers that were taken off. */
 data class PriceBreakdown(
     val lines: List<PricedLine>,
     val bundleDiscount: Long,
@@ -26,16 +24,10 @@ data class PriceBreakdown(
 
 data class PricedLine(val line: OrderLine, val unitPrice: Long, val lineTotal: Long)
 
-/** [promotionId] says which promotion won, for example T1 or C1. */
 data class OrderDiscount(val promotionId: String, val amount: Long)
 
-/** VALID means the code was accepted. A larger T1 can still win over it. */
 enum class CouponStatus { NONE, VALID, EXPIRED, UNKNOWN }
 
-/**
- * Pure: same input, same output. [serverTime] is passed in and never read from a clock.
- * The lines must already have passed validate(); an id that is not in the catalog throws.
- */
 fun priceOrder(
     lines: List<OrderLine>,
     catalog: Catalog,
@@ -107,14 +99,12 @@ private fun unitPrice(line: OrderLine, product: Product, catalog: Catalog): Long
     return product.basePoisha + sizeExtra + optionsTotal
 }
 
-/** Looks at single units across the whole order, so the free ones can come from any line. */
 private fun cheapestFree(items: List<Item>, promotion: Promotion.CheapestFree): Long {
     val unitPrices = items.filter { it.product.category == promotion.category }
         .flatMap { item -> List(item.priced.line.quantity) { item.priced.unitPrice } }
     return unitPrices.sorted().take(unitPrices.size / promotion.groupSize).sum()
 }
 
-/** Rounds per line, because the rule is "10% off every line total". */
 private fun happyHour(items: List<Item>, promotion: Promotion.HappyHour, serverTime: Instant): Long {
     val shopTime = serverTime.atZone(SHOP_ZONE).toLocalTime()
     if (shopTime < promotion.from || shopTime >= promotion.until) return 0
